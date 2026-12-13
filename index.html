@@ -18,14 +18,14 @@
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
   .wrap{max-width:560px;margin:0 auto;padding:14px 14px 28px;}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 10px;}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 6px;}
   h1{font-size:21px;margin:0;letter-spacing:.04em;font-weight:700;}
   h1 .gold{color:var(--gold);}
   .sub{font-size:12px;color:var(--muted);margin-top:3px;}
   .iconbtn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
     background:var(--panel);color:var(--gold);font-size:17px;cursor:pointer;}
-  .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px;}
-  .seg button{flex:1;min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+  .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:10px;}
+  .seg button{flex:1;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--muted);
     font-size:14px;font-weight:600;cursor:pointer;padding:0 4px;}
   .seg button.on{background:linear-gradient(180deg,#256b4e,#174c36);color:#fff;box-shadow:inset 0 0 0 1px rgba(232,196,118,.35);}
 
@@ -48,33 +48,54 @@
   #netRetryBtn{margin-top:10px;}
 
   /* ---------- table ---------- */
-  .table{position:relative;border-radius:26px;padding:16px 12px 14px;
+  .table{position:relative;border-radius:26px;padding:10px 10px 8px;
     background:radial-gradient(120% 90% at 50% 38%,var(--felt1) 0%,var(--felt2) 62%,#072a1f 100%);
     border:1px solid rgba(232,196,118,.35);
     box-shadow:inset 0 0 0 6px rgba(0,0,0,.18), inset 0 0 60px rgba(0,0,0,.45), 0 14px 34px rgba(0,0,0,.5);}
-  .seat{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:118px;justify-content:center;}
-  .who{display:flex;align-items:center;gap:8px;font-size:14px;}
-  .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  .turnbanner{text-align:center;border-radius:16px;padding:7px 12px;margin-bottom:8px;
+    border:1px solid var(--line);background:var(--panel);color:var(--muted);}
+  .turnbanner .tmain{font-size:22px;font-weight:800;letter-spacing:.04em;line-height:1.2;color:var(--cream);}
+  .turnbanner .tsub{font-size:12px;margin-top:2px;line-height:1.45;}
+  .turnbanner.mine{background:linear-gradient(180deg,#f0cd7e,#c99b4a);color:#4a3808;
+    border-color:#ffe9b8;box-shadow:0 0 0 2px rgba(232,196,118,.45),0 10px 26px rgba(201,155,74,.4);
+    animation:turnBounce .85s ease-in-out infinite alternate;}
+  .turnbanner.mine .tmain{color:#241a05;}
+  .turnbanner.theirs .tmain{font-size:20px;}
+  @keyframes turnBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.015)}}
+  .seat{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center;
+    padding:7px 6px;border:2px solid transparent;border-radius:20px;
+    transition:border-color .2s,background .2s,box-shadow .2s;}
+  .seat.turn{border-color:var(--gold);background:rgba(232,196,118,.14);
+    box-shadow:0 0 0 2px rgba(232,196,118,.4),0 0 28px rgba(232,196,118,.55);}
+  .who{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:14px;}
+  .seat.turn .who{font-weight:700;}
+  .avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;
     background:radial-gradient(circle at 35% 30%,#2c7a5c,#123c2b);border:1.5px solid var(--line);}
-  .seat.turn .avatar{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,196,118,.35);}
+  .seat.turn .avatar{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,196,118,.5),0 0 16px rgba(232,196,118,.7);}
+  .talkbadge{background:var(--gold);color:#241a05;font-size:12px;font-weight:800;
+    padding:3px 10px;border-radius:999px;box-shadow:0 0 14px rgba(232,196,118,.8);
+    animation:talkPulse .8s ease-in-out infinite alternate;}
+  .talkbadge::before{content:"\25CF ";color:var(--red);font-size:10px;}
+  .talkbadge[hidden]{display:none;}
+  @keyframes talkPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
   .stack{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;}
   .dealer{width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--ink);
     font-size:12px;font-weight:800;display:grid;place-items:center;border:1.5px solid var(--gold2);}
   .dealer[hidden]{display:none;}
-  .hand{display:flex;gap:8px;min-height:76px;align-items:center;}
-  .betline{min-height:26px;display:flex;align-items:center;gap:6px;font-size:13px;color:#ffe9b8;}
+  .hand{display:flex;gap:8px;min-height:64px;align-items:center;}
+  .betline{min-height:18px;display:flex;align-items:center;gap:6px;font-size:13px;color:#ffe9b8;}
   .chip{width:20px;height:20px;border-radius:50%;flex:none;
     background:radial-gradient(circle,#e8c476 0 42%,#b98a3e 43% 58%,#e8c476 59% 72%,#8a6428 73%);
     border:1.5px dashed rgba(255,255,255,.75);box-shadow:0 2px 5px rgba(0,0,0,.45);}
-  .mid{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px;}
+  .mid{display:flex;flex-direction:column;align-items:center;gap:5px;padding:3px 0 1px;}
   .pot{font-size:15px;color:#ffe9b8;font-weight:700;font-variant-numeric:tabular-nums;
-    background:rgba(0,0,0,.32);border:1px solid var(--line);padding:5px 16px;border-radius:999px;}
-  .board{display:flex;gap:6px;min-height:76px;align-items:center;}
-  .slot{width:50px;height:72px;border-radius:8px;border:1.5px dashed rgba(247,241,222,.28);}
+    background:rgba(0,0,0,.32);border:1px solid var(--line);padding:4px 14px;border-radius:999px;}
+  .board{display:flex;gap:6px;min-height:64px;align-items:center;}
+  .slot{width:44px;height:62px;border-radius:8px;border:1.5px dashed rgba(247,241,222,.28);}
   .street{font-size:12px;color:var(--muted);letter-spacing:.2em;}
 
   /* ---------- cards ---------- */
-  .card{width:52px;height:74px;border-radius:8px;background:linear-gradient(160deg,#fffdf4,#efe6cd);
+  .card{width:46px;height:64px;border-radius:8px;background:linear-gradient(160deg,#fffdf4,#efe6cd);
     color:var(--ink);position:relative;box-shadow:0 4px 10px rgba(0,0,0,.45);flex:none;
     animation:deal .35s ease both;}
   .card .r{position:absolute;top:4px;left:6px;font-size:19px;font-weight:800;line-height:1;}
@@ -87,18 +108,18 @@
     border:2px solid #e9dfc4;}
   .card.win{outline:3px solid var(--gold);outline-offset:1px;}
   @keyframes deal{from{transform:translateY(-14px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
-  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+  @media (prefers-reduced-motion:reduce){.card,.turnbanner.mine,.talkbadge{animation:none}}
 
-  .status{text-align:center;font-size:15px;min-height:24px;margin:12px 4px 4px;line-height:1.45;}
+  .status{text-align:center;font-size:14px;min-height:21px;margin:8px 4px 2px;line-height:1.4;}
   .status b{color:var(--gold);}
-  .hint{text-align:center;font-size:13px;color:var(--muted);min-height:20px;margin:0 4px 8px;}
+  .hint{text-align:center;font-size:12.5px;color:var(--muted);min-height:18px;margin:0 4px 4px;}
   .hint b{color:#ffe9b8;}
 
   /* ---------- controls ---------- */
   .controls{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 26%);
-    padding:14px 0 calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+    padding:6px 0 calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
   .row{display:flex;gap:10px;}
-  .act{flex:1;min-height:54px;border-radius:14px;border:1px solid var(--line);cursor:pointer;
+  .act{flex:1;min-height:50px;border-radius:14px;border:1px solid var(--line);cursor:pointer;
     background:linear-gradient(180deg,var(--btn2),var(--btn));color:#fff;font-size:16px;font-weight:700;
     font-family:inherit;}
   .act small{display:block;font-size:12px;font-weight:500;color:#cfe4d6;margin-top:2px;}
@@ -106,14 +127,24 @@
   .act.raise{background:linear-gradient(180deg,#c99b4a,#9a732c);color:#fff8e6;border-color:#e8c476;}
   .act:disabled{opacity:.38;cursor:default;}
   .act.primary{width:100%;background:linear-gradient(180deg,#c99b4a,#9a732c);border-color:#e8c476;color:#fff8e6;font-size:17px;}
-  .raisebox{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;}
-  .raisebox.open{display:block;}
-  .raisebox .amt{text-align:center;font-size:24px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;}
-  .raisebox input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:2px 0;}
-  .presets{display:flex;gap:8px;margin-bottom:10px;}
-  .presets button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);
-    background:#122e21;color:var(--cream);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
-  .presets button:active{background:#1f513a;}
+  .chipbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:8px;}
+  .chipbox[hidden]{display:none;}
+  .chiprow{display:flex;align-items:center;gap:10px;}
+  .chipinfo{flex:1;min-width:76px;}
+  #chipSel{display:block;font-size:17px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2;}
+  #chipTotal{display:block;font-size:12px;color:var(--cream);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.3;}
+  #chipClear{flex:none;width:48px;min-height:48px;padding:4px 2px;border-radius:12px;border:1px solid var(--line);
+    background:transparent;color:var(--cream);font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;font-family:inherit;}
+  #chipClear:active{background:#1f513a;}
+  .chipbtn{flex:none;width:50px;height:50px;border-radius:50%;border:3px dashed rgba(255,255,255,.85);
+    font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 10px rgba(0,0,0,.5);font-variant-numeric:tabular-nums;}
+  .chipbtn:active{transform:scale(.92);}
+  .chipbtn.c1{background:radial-gradient(circle,#fffdf4 0 58%,#2f6fb2 59%);color:#17456e;}
+  .chipbtn.c2{background:radial-gradient(circle,#e45763 0 58%,#8e1f2a 59%);color:#fff;}
+  .chipbtn.c5{background:radial-gradient(circle,#2a2519 0 58%,#b98a3e 59%);color:var(--gold);}
+  .chipnote{text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4;min-height:18px;}
+  .chipnote.warn{color:#ffb3ba;font-weight:700;}
 
   /* handover overlay */
   .veil{position:absolute;inset:0;border-radius:26px;background:rgba(4,16,11,.94);z-index:5;
@@ -154,7 +185,7 @@
   <header>
     <div>
       <h1>短牌德州 <span class="gold">1v1</span></h1>
-      <div class="sub">36 张牌 · 同花 &gt; 葫芦 · 单人 / 同机 / 联网</div>
+      <div class="sub">36 张牌 · 同花 &gt; 葫芦 · 每人 20 筹短码</div>
     </div>
     <button class="iconbtn" id="rulesBtn" aria-label="看规则">?</button>
   </header>
@@ -191,10 +222,15 @@
     </div>
   </div>
 
+  <div class="turnbanner" id="turnBanner" aria-live="polite">
+    <div class="tmain" id="turnMain">准备开局</div>
+    <div class="tsub" id="turnSub">每人 20 个筹码，底注 1，庄家多放 1</div>
+  </div>
+
   <div class="table" id="table">
     <div class="seat" id="seatTop">
       <div class="who"><span class="avatar" id="avaTop">🤖</span><span id="nameTop">电脑</span>
-        <span class="stack" id="stackTop">1000</span><span class="dealer" id="dealerTop" hidden>庄</span></div>
+        <span class="stack" id="stackTop">20</span><span class="dealer" id="dealerTop" hidden>庄</span><span class="talkbadge" id="talkTop" hidden>说话中</span></div>
       <div class="hand" id="handTop"></div>
       <div class="betline" id="betTop"></div>
     </div>
@@ -209,7 +245,7 @@
       <div class="betline" id="betBot"></div>
       <div class="hand" id="handBot"></div>
       <div class="who"><span class="avatar" id="avaBot">🙂</span><span id="nameBot">你</span>
-        <span class="stack" id="stackBot">1000</span><span class="dealer" id="dealerBot" hidden>庄</span></div>
+        <span class="stack" id="stackBot">20</span><span class="dealer" id="dealerBot" hidden>庄</span><span class="talkbadge" id="talkBot" hidden>说话中</span></div>
     </div>
 
     <div class="veil" id="veil">
@@ -219,23 +255,22 @@
     </div>
   </div>
 
-  <div class="status" id="status">每人 1000 筹码，底注 10，庄家多放 10。</div>
+  <div class="status" id="status">每人 20 个筹码，底注 1，庄家多放 1。</div>
   <div class="hint" id="hint"></div>
 
   <div class="controls">
-    <div class="raisebox" id="raiseBox">
-      <div class="amt" id="raiseAmt">20</div>
-      <input type="range" id="raiseRange" min="20" max="1000" step="10" value="20" aria-label="加注金额" />
-      <div class="presets">
-        <button data-preset="min">最小</button>
-        <button data-preset="half">半池</button>
-        <button data-preset="pot">一池</button>
-        <button data-preset="allin">全下</button>
+    <div class="chipbox" id="chipBox" hidden>
+      <div class="chiprow">
+        <div class="chipinfo">
+          <span id="chipSel">已选 0</span>
+          <span id="chipTotal">总下注额 0</span>
+        </div>
+        <button class="chipbtn c1" data-chip="1" aria-label="加 1 个筹码">+1</button>
+        <button class="chipbtn c2" data-chip="2" aria-label="加 2 个筹码">+2</button>
+        <button class="chipbtn c5" data-chip="5" aria-label="加 5 个筹码">+5</button>
+        <button id="chipClear">清空<br>重选</button>
       </div>
-      <div class="row">
-        <button class="act" id="raiseCancel">取消</button>
-        <button class="act raise" id="raiseConfirm">确认</button>
-      </div>
+      <div class="chipnote" id="chipNote"></div>
     </div>
     <div id="actionRow"></div>
   </div>
@@ -248,7 +283,7 @@
   </div>
 
   <div class="tools">
-    <button id="rebuyBtn">补码到 1000</button>
+    <button id="rebuyBtn">补码到 20</button>
     <button id="resetBtn">重新开局（清零）</button>
   </div>
 
@@ -258,8 +293,8 @@
       <li>一副牌只有 <b>36 张</b>：2、3、4、5 全部抽掉，只剩 6 到 A。</li>
       <li><b>同花比葫芦大</b>——这是最容易记错的一条，短牌里同花更难凑。</li>
       <li><b>A-6-7-8-9 是一条顺子</b>，A 在这里当 5 用，这是最小的顺子。</li>
-      <li>底注制：每手每人先放 10，庄家再多放 10，所以开局底池就是 30。庄家每手轮换，翻牌前庄家先说话，翻牌后庄家后说话（位置占便宜）。</li>
-      <li>最小下注 20。筹码打光了点「补码到 1000」继续。</li>
+      <li>短码底注制：每人开局 20 个筹码，每手每人先放底注 1，庄家再多放 1（庄家共放 2），所以开局底池就是 3。庄家每手轮换，翻牌前庄家先说话，翻牌后庄家后说话（位置占便宜）。</li>
+      <li>最小下注、最小加注都是 1。加注时点 +1 / +2 / +5 筹码往上叠加，看「已选」和总下注额，点错了「清空重选」，最后点「加注到 X」确认。筹码不够时自动按全下处理。筹码打光了点「补码到 20」继续。</li>
       <li>同机轮流模式：两个人共用这一部手机，轮到谁谁点开看自己的牌，看完操作，再递给对方。</li>
       <li>双人联网模式：房主点「双人联网 → 创建房间」，再点「复制邀请链接」发给朋友，朋友点开链接就自动加入（也可以发房间码，朋友打开页面输入加入）。<b>不需要电脑</b>，两部 iPhone 用 Safari 就能打。发牌和算账在房主手机上跑，打的时候房主别关页面；断线了用同一个房间码重新加入即可。</li>
     </ul>
@@ -289,7 +324,7 @@
 /* ================= 短牌引擎 ================= */
 var SUITS = ["♠","♥","♦","♣"];
 var RANKS = [6,7,8,9,10,11,12,13,14]; // 11=J 12=Q 13=K 14=A
-var ANTE = 10, MIN_BET = 20, START_STACK = 1000;
+var ANTE = 1, MIN_BET = 1, START_STACK = 20; // 短码：每人 20，底注 1，庄家多放 1，最小加注 1
 
 function rankLabel(r){ return r===14?"A":r===13?"K":r===12?"Q":r===11?"J":String(r); }
 function fullDeck(){
@@ -384,7 +419,7 @@ function freshState(mode){
     hole:[[],[]], board:[], deck:[], street:0, pot:0,
     bet:[0,0], toAct:0, lastRaise:MIN_BET, acted:[false,false],
     revealed:false, lastActor:-1, showdown:false, winCards:null,
-    message:"每人 1000 筹码，底注 10，庄家多放 10。", log:[]
+    message:"每人 20 个筹码，底注 1，庄家多放 1。", log:[]
   };
 }
 S = freshState("ai");
@@ -411,7 +446,7 @@ function startHand(){
     render(); return;
   }
   if(S.stacks[0]<=0 || S.stacks[1]<=0){
-    S.message = names()[S.stacks[0]<=0?0:1]+" 没筹码了，点下面「补码到 1000」再开。";
+    S.message = names()[S.stacks[0]<=0?0:1]+" 没筹码了，点下面「补码到 20」再开。";
     S.phase="idle"; render(); return;
   }
   S.handNo++;
@@ -420,7 +455,7 @@ function startHand(){
   S.hole = [[S.deck.pop(),S.deck.pop()],[S.deck.pop(),S.deck.pop()]];
   S.board=[]; S.street=0; S.bet=[0,0]; S.acted=[false,false];
   S.lastRaise=MIN_BET; S.showdown=false; S.winCards=null; S.lastActor=-1;
-  // 底注：每人 10，庄家多 10
+  // 底注：每人 1，庄家多 1（庄家共放 2）
   S.pot=0;
   for(var p=0;p<2;p++){
     var ante = ANTE + (p===S.button?ANTE:0);
@@ -441,7 +476,7 @@ function maxRaiseTo(p){
 }
 function minRaiseTo(p){
   var m = Math.max(S.bet[0],S.bet[1]);
-  return m===0 ? MIN_BET : m + S.lastRaise;
+  return m===0 ? MIN_BET : m + 1; // 最小加注固定为 1
 }
 function canRaise(p){
   return S.stacks[p] > toCall(p) && maxRaiseTo(p) > Math.max(S.bet[0],S.bet[1]);
@@ -472,13 +507,15 @@ function doAction(p, type, raiseTo){
     S.stacks[p]-=amt; S.bet[p]+=amt; S.pot+=amt; S.acted[p]=true;
     S.message = amt>0 ? names()[p]+" 跟注 "+amt+"。" : names()[p]+" 过牌。";
   } else if(type==="raise"){
-    var target=Math.max(minRaiseTo(p), Math.min(raiseTo, maxRaiseTo(p)));
+    if(!canRaise(p)) return;
+    var lo=Math.min(minRaiseTo(p), maxRaiseTo(p)); // 筹码不够最低加注时，全下也算加注
+    var target=Math.max(lo, Math.min(raiseTo, maxRaiseTo(p)));
     var add=target-S.bet[p];
-    var raiseSize=target-Math.max(S.bet[0],S.bet[1]);
+    var wasBet=Math.max(S.bet[0],S.bet[1])===0;
     S.stacks[p]-=add; S.bet[p]=target; S.pot+=add;
-    if(raiseSize>=S.lastRaise) S.lastRaise=raiseSize;
+    S.lastRaise=1;
     S.acted[p]=true; S.acted[opp]=false;
-    S.message = names()[p]+(Math.max(S.bet[opp],0)===0 && raiseSize===target ? " 下注 " : " 加注到 ")+target+
+    S.message = names()[p]+(wasBet ? " 下注 " : " 加注到 ")+target+
       (S.stacks[p]===0?"，全下！":"。");
   }
   S.lastActor=p;
@@ -576,7 +613,7 @@ function maybeAi(){
   clearTimeout(aiTimer);
   aiTimer=setTimeout(aiAct, 750+Math.random()*650);
 }
-function round10(x){ return Math.max(MIN_BET, Math.round(x/10)*10); }
+function roundChip(x){ return Math.max(MIN_BET, Math.round(x)); }
 function aiAct(){
   if(S.phase!=="betting" || S.toAct!==1) return;
   var p=1, call=toCall(p);
@@ -585,14 +622,14 @@ function aiAct(){
   if(call===0){
     var betChance = eq>0.60 ? 0.9 : eq>0.50 ? 0.45 : eq>0.40 ? 0.15 : 0.06; // 含少量诈唬
     if(canRaise(p) && Math.random()<betChance){
-      var size=round10(pot*(eq>0.72?0.9:0.55));
+      var size=roundChip(pot*(eq>0.72?0.9:0.55));
       doAction(p,"raise",Math.min(size,maxRaiseTo(p)));
     } else doAction(p,"check");
     return;
   }
   var odds=call/(pot+call);
   if(eq>0.80 && canRaise(p) && Math.random()<0.85){
-    var raiseTo=Math.max(S.bet[0],S.bet[1])+round10(pot*0.8);
+    var raiseTo=Math.max(S.bet[0],S.bet[1])+roundChip(pot*0.8);
     if(eq>0.92 && Math.random()<0.5) raiseTo=maxRaiseTo(p);
     doAction(p,"raise",Math.min(raiseTo,maxRaiseTo(p)));
     return;
@@ -634,7 +671,7 @@ function heroHint(){
   if(S.mode==="2p" && !S.revealed) return "";
   var hole=S.hole[p], text="";
   if(!hole || hole.length<2 || !hole[0]) return "";
-  if(S.board.length>=3) text="你现在的牌型：<b>"+handName(eval7(hole.concat(S.board)))+"</b>";
+  if(S.board.length>=3) text="牌型：<b>"+handName(eval7(hole.concat(S.board)))+"</b>";
   else if(hole[0].r===hole[1].r) text="起手牌：<b>口袋对 "+rankLabel(hole[0].r)+"</b>（短牌里对子很强）";
   else text="起手牌：<b>"+rankLabel(Math.max(hole[0].r,hole[1].r))+" 高牌</b>"+
     (hole[0].s===hole[1].s?"，同花":"");
@@ -642,12 +679,54 @@ function heroHint(){
   if(equityCache.key!==key){
     equityCache={key:key,val:estimateEquity(hole,S.board,260)};
   }
-  text+=" · 估算胜率约 <b>"+Math.round(equityCache.val*100)+"%</b>（对随机牌）";
+  text+=" · 胜率约 <b>"+Math.round(equityCache.val*100)+"%</b>";
   var call=toCall(p);
-  if(call>0) text+=" · 跟注 "+call+" 需胜率约 "+Math.round(call/(S.pot+call)*100)+"% 才划算";
+  if(call>0) text+=" · 跟注需胜率约 "+Math.round(call/(S.pot+call)*100)+"%";
   return text;
 }
 
+var lastVibeKey=null;
+function updateTurnBanner(){
+  var banner=$("turnBanner"), main=$("turnMain"), sub=$("turnSub");
+  var n=names(), cls="turnbanner", mainText="", subText="", mine=false, vibrate=false;
+  if(S.phase==="betting"){
+    if(S.mode==="2p"){
+      mainText="轮到"+n[S.toAct]+"了";
+      subText=S.revealed ? "请操作：点筹码加注，或跟注 / 过牌 / 弃牌" : "把手机递给"+n[S.toAct];
+      mine=true;
+    } else if(S.toAct===viewSeat()){
+      mainText="轮到你了";
+      subText=(S.mode==="net" && !netConnected) ? "连接已断开，先点上方「重试连接」"
+        : "请操作：点筹码加注，或跟注 / 过牌 / 弃牌";
+      mine=true; vibrate=true;
+    } else {
+      mainText="轮到对方";
+      subText=S.mode==="ai" ? "电脑思考中…" : "等对方操作…";
+      cls+=" theirs";
+    }
+  } else if(S.phase==="runout"){
+    mainText="全下摊牌中"; subText="发完公共牌看结果";
+  } else if(S.phase==="over"){
+    mainText="本手结束";
+    subText=(S.mode==="net" && netRole==="guest") ? "等房主开始下一手" : "点「下一手」继续";
+  } else {
+    mainText=(S.mode==="net" && !netConnected) ? "等待连接" : "准备开局";
+    subText="每人 20 个筹码，底注 1，庄家多放 1";
+  }
+  if(mine) cls+=" mine";
+  banner.className=cls;
+  main.textContent=mainText;
+  sub.textContent=subText;
+  if(vibrate){
+    var key=S.handNo+"-"+S.street+"-"+S.toAct+"-"+S.bet[0]+"-"+S.bet[1]+"-"+S.pot;
+    if(key!==lastVibeKey){
+      lastVibeKey=key;
+      try{ if(navigator.vibrate) navigator.vibrate(80); }catch(e){}
+    }
+  } else {
+    lastVibeKey=null;
+  }
+}
 function render(){
   var n=names(), bot=viewSeat(), top=1-bot;
   $("nameTop").textContent=seatLabel(top); $("nameBot").textContent=seatLabel(bot);
@@ -658,6 +737,9 @@ function render(){
   $("dealerBot").hidden=!(S.phase!=="idle"&&S.button===bot);
   $("seatTop").classList.toggle("turn",S.phase==="betting"&&S.toAct===top);
   $("seatBot").classList.toggle("turn",S.phase==="betting"&&S.toAct===bot);
+  $("talkTop").hidden=!(S.phase==="betting"&&S.toAct===top);
+  $("talkBot").hidden=!(S.phase==="betting"&&S.toAct===bot);
+  updateTurnBanner();
   $("pot").textContent="底池 "+S.pot;
   $("street").textContent=S.phase==="idle"?"":(["翻 牌 前","翻 牌","转 牌","河 牌"][S.street]||"");
 
@@ -705,8 +787,8 @@ function render(){
 
 function renderActions(){
   var row=$("actionRow"); row.innerHTML="";
-  $("raiseBox").classList.remove("open");
   if(S.phase==="idle" || S.phase==="over"){
+    hideChipBox();
     var b=document.createElement("button");
     b.className="act primary";
     var broke=S.stacks[0]<=0||S.stacks[1]<=0;
@@ -724,6 +806,7 @@ function renderActions(){
     return;
   }
   if(S.phase==="runout"){
+    hideChipBox();
     var w=document.createElement("button");
     w.className="act primary"; w.textContent="发牌摊牌中…"; w.disabled=true;
     row.appendChild(w); return;
@@ -732,6 +815,15 @@ function renderActions(){
   var humanTurn = S.mode==="2p" ? S.revealed
     : S.mode==="net" ? (p===mySeat && netConnected)
     : p===0;
+  var showChips = humanTurn && canRaise(p);
+  if(showChips){
+    var chipTurnKey=[S.handNo,S.street,p,S.bet[0],S.bet[1],S.pot,S.stacks[p]].join("-");
+    if(chipKey!==chipTurnKey){ chipKey=chipTurnKey; chipSelected=0; chipNotice=""; }
+    chipPlayer=p;
+    $("chipBox").hidden=false;
+  } else {
+    hideChipBox();
+  }
   var wrap=document.createElement("div"); wrap.className="row";
   var call=toCall(p);
   function mk(label,sub,cls,fn,disabled){
@@ -743,10 +835,17 @@ function renderActions(){
   if(call===0) mk("过牌","不下注，看下一张","",function(){act(p,"check");},!humanTurn);
   else mk("跟注 "+Math.min(call,S.stacks[p]),"底池将变 "+(S.pot+Math.min(call,S.stacks[p])),"",
     function(){act(p,"call");},!humanTurn);
-  var raiseLabel = Math.max(S.bet[0],S.bet[1])===0 ? "下注" : "加注";
-  mk(raiseLabel, canRaise(p)?"最小到 "+Math.min(minRaiseTo(p),maxRaiseTo(p)):"筹码不够加",
-    "raise", function(){openRaise(p);}, !humanTurn||!canRaise(p));
+  var cst=chipState(p);
+  var raiseLabel = (cst.valid && humanTurn) ? (cst.isBet?"下注 ":"加注到 ")+cst.total
+    : (cst.isBet?"下注":"加注");
+  var raiseSub = !canRaise(p) ? (S.stacks[p]<=call?"筹码只够跟注":"对方已全下")
+    : cst.valid ? (cst.allIn?"全下":"已选 "+chipSelected)
+    : "先点筹码，至少选 "+cst.minAdd;
+  var raiseBtn=mk(raiseLabel, raiseSub, "raise",
+    function(){confirmChipRaise(p);}, !humanTurn||!canRaise(p)||!cst.valid);
+  raiseBtn.id="raiseBtn";
   row.appendChild(wrap);
+  if(showChips) updateChipUI();
   if(!humanTurn && S.mode!=="2p"){
     var tip=document.createElement("div");
     tip.className="hint";
@@ -757,41 +856,82 @@ function renderActions(){
   }
 }
 
-/* ---- 加注面板 ---- */
-var raisePlayer=0;
-function openRaise(p){
-  raisePlayer=p;
-  var lo=Math.min(minRaiseTo(p),maxRaiseTo(p)), hi=maxRaiseTo(p);
-  var range=$("raiseRange");
-  range.min=lo; range.max=hi; range.step=10; range.value=lo;
-  updateRaiseLabel();
-  $("raiseBox").classList.add("open");
-  $("raiseBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+/* ---- 点筹码加注：+1/+2/+5 叠加已选，确认按钮显示最终金额 ---- */
+var chipSelected=0, chipKey=null, chipPlayer=0, chipNotice="";
+function hideChipBox(){
+  $("chipBox").hidden=true;
+  chipKey=null; chipSelected=0; chipNotice="";
 }
-function updateRaiseLabel(){
-  var v=+$("raiseRange").value, p=raisePlayer;
-  var isBet=Math.max(S.bet[0],S.bet[1])===0;
-  $("raiseAmt").textContent=v+(v>=maxRaiseTo(p)&&S.stacks[p]+S.bet[p]<=v?"（全下）":"");
-  $("raiseConfirm").textContent=(isBet?"下注 ":"加注到 ")+v;
-}
-$("raiseRange").addEventListener("input",updateRaiseLabel);
-$("raiseCancel").onclick=function(){$("raiseBox").classList.remove("open");};
-$("raiseConfirm").onclick=function(){
-  var v=+$("raiseRange").value;
-  $("raiseBox").classList.remove("open");
-  act(raisePlayer,"raise",v);
-};
-document.querySelectorAll(".presets button").forEach(function(b){
-  b.onclick=function(){
-    var p=raisePlayer, lo=Math.min(minRaiseTo(p),maxRaiseTo(p)), hi=maxRaiseTo(p), v=lo;
-    var curMax=Math.max(S.bet[0],S.bet[1]);
-    if(b.dataset.preset==="half") v=curMax+Math.round(S.pot*0.5/10)*10;
-    if(b.dataset.preset==="pot") v=curMax+Math.round(S.pot/10)*10;
-    if(b.dataset.preset==="allin") v=hi;
-    $("raiseRange").value=Math.max(lo,Math.min(v,hi));
-    updateRaiseLabel();
+function chipState(p){
+  var loTotal=Math.min(minRaiseTo(p), maxRaiseTo(p));
+  var maxAdd=Math.max(0, maxRaiseTo(p)-S.bet[p]);
+  var minAdd=Math.max(0, loTotal-S.bet[p]);
+  if(chipSelected>maxAdd) chipSelected=maxAdd;
+  return {
+    loTotal:loTotal, maxAdd:maxAdd, minAdd:minAdd,
+    total:S.bet[p]+chipSelected,
+    valid:chipSelected>=minAdd && chipSelected>0,
+    allIn:chipSelected>0 && chipSelected>=S.stacks[p],
+    isBet:Math.max(S.bet[0],S.bet[1])===0
   };
+}
+function updateChipUI(){
+  var p=chipPlayer, st=chipState(p);
+  $("chipSel").textContent="已选 "+chipSelected;
+  $("chipTotal").textContent="总下注额 "+st.total+(S.bet[p]>0 ? "（本轮已下 "+S.bet[p]+"）" : "");
+  var note=$("chipNote");
+  if(chipNotice){
+    note.textContent=chipNotice;
+    note.className="chipnote warn";
+  } else if(!st.valid){
+    note.textContent="至少选 "+st.minAdd+" 个才能"+(st.isBet?"下注":"加注")+
+      "，还差 "+(st.minAdd-chipSelected)+" 个（最低到 "+st.loTotal+"）";
+    note.className="chipnote";
+  } else if(st.allIn){
+    note.textContent="全下！点「"+(st.isBet?"下注 ":"加注到 ")+st.total+"」确认";
+    note.className="chipnote warn";
+  } else {
+    note.textContent="点「"+(st.isBet?"下注 ":"加注到 ")+st.total+"」确认，或继续点筹码往上加";
+    note.className="chipnote";
+  }
+  var btn=$("raiseBtn");
+  if(btn){
+    var label=st.valid ? (st.isBet?"下注 ":"加注到 ")+st.total : (st.isBet?"下注":"加注");
+    var sub=st.valid ? (st.allIn?"全下":"已选 "+chipSelected) : "先点筹码，至少选 "+st.minAdd;
+    btn.innerHTML=label+"<small>"+sub+"</small>";
+    btn.disabled=!st.valid;
+  }
+}
+function addChip(v){
+  if(S.phase!=="betting" || $("chipBox").hidden) return;
+  var p=S.toAct;
+  if(p!==chipPlayer) return;
+  var st=chipState(p);
+  if(chipSelected+v>st.maxAdd){
+    chipSelected=st.maxAdd;
+    chipNotice = S.stacks[p]<=st.maxAdd
+      ? "筹码不够，已按全下处理：已选 "+chipSelected+"，总下注额 "+(S.bet[p]+chipSelected)
+      : "对方最多只能跟到 "+maxRaiseTo(p)+"，已按上限处理：已选 "+chipSelected;
+  } else {
+    chipSelected+=v;
+    chipNotice="";
+  }
+  updateChipUI();
+}
+function confirmChipRaise(p){
+  var st=chipState(p);
+  if(!st.valid) return;
+  var total=st.total;
+  hideChipBox();
+  act(p,"raise",total);
+}
+document.querySelectorAll(".chipbtn").forEach(function(b){
+  b.onclick=function(){ addChip(+b.dataset.chip); };
 });
+$("chipClear").onclick=function(){
+  chipSelected=0; chipNotice="";
+  updateChipUI();
+};
 
 /* ================= 联网（PeerJS 点对点） ================= */
 var PEER_CDNS=[
@@ -926,7 +1066,7 @@ function setupHostConn(){
   conn.on("open",function(){
     netConnected=true;
     showNet("connected","朋友已加入，你们连上了。你是房主，点下面「开始第一手」开打。");
-    if(S.phase==="idle") S.message="朋友已加入，点开始第一手。每人 1000 筹码，底注 10，庄家多放 10。";
+    if(S.phase==="idle") S.message="朋友已加入，点开始第一手。每人 20 个筹码，底注 1，庄家多放 1。";
     render();
   });
   conn.on("data",function(d){
@@ -1079,30 +1219,30 @@ function setMode(mode){
   $("modeNet").classList.toggle("on",mode==="net");
   $("netBox").hidden = mode!=="net";
   if(mode==="net") showNet("lobby");
-  S.message = mode==="ai" ? "每人 1000 筹码，底注 10，庄家多放 10。点开始，和电脑单挑。"
-    : mode==="2p" ? "两个人共用这部手机：轮到谁谁看牌，操作完递给对方。每人 1000 筹码。"
+  S.message = mode==="ai" ? "每人 20 个筹码，底注 1，庄家多放 1。点开始，和电脑单挑。"
+    : mode==="2p" ? "两个人共用这部手机：轮到谁谁看牌，操作完递给对方。每人 20 个筹码。"
     : "双人联网：创建房间把房间码发给朋友，或输入朋友的房间码加入。不需要电脑。";
   render();
 }
 $("modeAi").onclick=function(){setMode("ai");};
 $("mode2p").onclick=function(){setMode("2p");};
 $("modeNet").onclick=function(){setMode("net");};
-$("veilBtn").onclick=function(){ S.revealed=true; render(); };
+$("veilBtn").onclick=function(){ S.revealed=true; try{ if(navigator.vibrate) navigator.vibrate(80); }catch(e){} render(); };
 $("rulesBtn").onclick=function(){ $("rules").scrollIntoView({behavior:"smooth"}); };
 
 function doRebuy(){
   if(S.phase==="betting"||S.phase==="runout"){ S.message="这一手打完再补码。"; render(); return; }
   var added=[];
   for(var p=0;p<2;p++) if(S.stacks[p]<START_STACK){ S.stacks[p]=START_STACK; added.push(names()[p]); }
-  S.message=added.length?added.join("、")+" 已补码到 1000。":"两边筹码都不少于 1000，不用补。";
+  S.message=added.length?added.join("、")+" 已补码到 20。":"两边筹码都不少于 20，不用补。";
   if(S.phase==="idle"&&S.stacks[0]>0&&S.stacks[1]>0) S.phase="over";
   render();
 }
 function doReset(){
   clearTimeout(aiTimer); clearTimeout(runTimer);
   var mode=S.mode; S=freshState(mode);
-  S.message = mode==="net" ? "已重新开局，每人 1000 筹码。房主点开始第一手。"
-    : "已重新开局，每人 1000 筹码。";
+  S.message = mode==="net" ? "已重新开局，每人 20 个筹码。房主点开始第一手。"
+    : "已重新开局，每人 20 个筹码。";
   render();
 }
 $("rebuyBtn").onclick=function(){
