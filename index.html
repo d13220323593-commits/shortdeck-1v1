@@ -321,7 +321,7 @@
       <div id="resultDetail"></div>
       <div id="recordLine"></div>
       <div class="row">
-        <button id="btnRebuy" class="hidden">补码到 20</button>
+        <button id="btnRebuy" class="hidden">重新开始一局</button>
         <button id="btnNext">下一手</button>
       </div>
     </div>
@@ -618,11 +618,11 @@ function nextHand(){
   if(G.players[0].stack<=0||G.players[1].stack<=0)return false;
   return startHand();
 }
-function rebuy(i){
-  if(!G||G.phase!=="ended"||G.players[i].stack>0)return false;
-  G.players[i].stack=20;
-  if(G.players[1-i].stack>0)return startHand();
-  syncHook(); return true;
+function restartMatch(){
+  if(!G||G.phase!=="ended")return false;
+  if(G.players[0].stack>0&&G.players[1].stack>0)return false;
+  newGame(G.mode);
+  return true;
 }
 /* ---- AI: equity vs a random hand only, never sees opponent cards ---- */
 function aiDecision(i){
@@ -973,12 +973,13 @@ function renderResult(view){
   var rebuyBtn=$("btnRebuy"),nextBtn=$("btnNext");
   if(broke>=0){
     rebuyBtn.classList.remove("hidden");
-    var canRebuy=view.mode!=="online"||broke===view.viewer;
-    rebuyBtn.disabled=!canRebuy;
-    rebuyBtn.textContent=!canRebuy?"等对方补码":
-      view.mode==="ai"&&broke===1?"给电脑补码到 20":
-      view.mode==="local"?"玩家"+(broke+1)+"补码到 20":"补码到 20";
-    nextBtn.disabled=true; nextBtn.textContent="等待补码";
+    rebuyBtn.disabled=false;
+    rebuyBtn.textContent="重新开始一局";
+    nextBtn.disabled=true; nextBtn.textContent="本局结束";
+    detail+=" · "+(view.mode==="local"?"玩家"+(broke+1):
+      view.mode==="ai"?(broke===1?"电脑":"你"):
+      broke===view.viewer?"你":"对方")+"输光了筹码";
+    $("resultDetail").textContent=detail;
   }else{
     rebuyBtn.classList.add("hidden");
     nextBtn.disabled=false; nextBtn.textContent="下一手";
@@ -1169,10 +1170,9 @@ $("btnRebuy").addEventListener("click",function(){
   currentView.players.forEach(function(p,i){ if(p.stack<=0)broke=i; });
   if(broke<0)return;
   if(currentView.mode==="online"&&online&&online.role==="guest"){
-    if(broke!==1)return;
-    if(online.conn&&online.conn.open)online.conn.send({t:"rebuy"});
+    if(online.conn&&online.conn.open)online.conn.send({t:"restart"});
     else toast("连接已断开，请先重连");
-  }else rebuy(broke);
+  }else restartMatch();
 });
 
 /* ---------- screens ---------- */
@@ -1395,7 +1395,7 @@ function hostOnData(data){
     var act=sanitizeAct(data.act);
     if(act)applyAction(1,act);
   }else if(data.t==="next")nextHand();
-  else if(data.t==="rebuy")rebuy(1);
+  else if(data.t==="restart"||data.t==="rebuy")restartMatch();
 }
 function sendStateToGuest(){
   if(!online||online.role!=="host"||!online.conn||!online.conn.open||!G)
